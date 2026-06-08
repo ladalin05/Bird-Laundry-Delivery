@@ -1,0 +1,60 @@
+image: docker:latest
+variables:
+  DOCKER_DRIVER: overlay2
+stages:
+  - rename
+  - build
+  - deploy
+
+before_script:
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+
+rename-previous-image:
+  stage: rename
+  tags:
+    - docker
+  script:
+    - docker pull ${CI_REGISTRY_IMAGE}:prod || true
+    - docker tag ${CI_REGISTRY_IMAGE}:prod ${CI_REGISTRY_IMAGE}:prod-old
+    - docker push ${CI_REGISTRY_IMAGE}:prod-old
+  allow_failure: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build-docker-image:
+  stage: build
+  tags:
+    - docker
+  timeout: 2h
+  script:
+    - docker build -t ${CI_REGISTRY_IMAGE}:prod ${CI_PROJECT_DIR}
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build-development-docker-image:
+  stage: build
+  tags:
+    - docker
+  timeout: 2h
+  script:
+    - docker build -t ${CI_REGISTRY_IMAGE}:dev ${CI_PROJECT_DIR}
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'dev'
+
+deploy-to-registry:
+  stage: deploy
+  tags:
+    - docker
+  script:
+    - docker push ${CI_REGISTRY_IMAGE}:prod
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy-development-image-to-registry:
+  stage: deploy
+  tags:
+    - docker
+  script:
+    - docker push ${CI_REGISTRY_IMAGE}:dev
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'dev'

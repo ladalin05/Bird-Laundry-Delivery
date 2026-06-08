@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'SourceSans3';
+  src: url('~/assets/font/SourceSans3.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanuman';
+  src: url('~/assets/font/Hanuman.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* =========================
+       MISTI BRAND PALETTE
+       ========================= */
+    --misti-cyan: #00CCFF;
+    --misti-cyan-hover: color-mix(in srgb, var(--misti-cyan), black 15%);
+    --misti-cyan-ring: color-mix(in srgb, var(--misti-cyan), white 80%);
+
+    --misti-orange: #FF6600;
+    --misti-orange-hover: color-mix(in srgb, var(--misti-orange), black 15%);
+    --misti-orange-ring: color-mix(in srgb, var(--misti-orange), white 80%);
+
+    --misti-green: #019934;
+    --misti-green-hover: color-mix(in srgb, var(--misti-green), black 15%);
+    --misti-green-ring: color-mix(in srgb, var(--misti-green), white 80%);
+
+    --misti-gold: #BF9549;
+    --misti-gold-hover: color-mix(in srgb, var(--misti-gold), black 15%);
+    --misti-gold-ring: color-mix(in srgb, var(--misti-gold), white 80%);
+
+    --misti-purple: #1E2084;
+    --misti-purple-hover: color-mix(in srgb, var(--misti-purple), black 15%);
+    --misti-purple-ring: color-mix(in srgb, var(--misti-purple), white 80%);
+
+    --misti-yellow: #F3E800;
+    --misti-yellow-hover: color-mix(in srgb, var(--misti-yellow), black 15%);
+    --misti-yellow-ring: color-mix(in srgb, var(--misti-yellow), white 80%);
+
+    --misti-red: #F44336;
+    --misti-red-hover: color-mix(in srgb, var(--misti-red), black 15%);
+    --misti-red-ring: color-mix(in srgb, var(--misti-red), white 80%);
+
+    --misti-neutral: #000000;
+
+    --misti-tel: #2dc4b5;
+    --misti-tel-hover: color-mix(in srgb, var(--misti-tel), black 15%);
+    --misti-tel-ring: color-mix(in srgb, var(--misti-tel), white 80%);
+
+    /* =========================
+       SEMANTIC COLORS
+       ========================= */
+    --info: var(--misti-cyan);
+    --success: var(--misti-green);
+    --warning: var(--misti-yellow);
+    --destructive: var(--misti-red);
+
+    /* NEUTRAL SPECTRUM */
+    --misti-neutral-900: 0 0% 9%;
+    /* #171717 */
+    --misti-neutral-800: 0 0% 15%;
+    /* #262626 */
+    --misti-neutral-700: 0 0% 25%;
+    /* #404040 */
+    --misti-neutral-600: 0 0% 32%;
+    /* #525252 */
+    --misti-neutral-500: 0 0% 45%;
+    /* #737373 */
+    --misti-neutral-400: 0 0% 83%;
+    /* #D4D4D4 */
+    --misti-neutral-300: 0 0% 90%;
+    /* #E5E5E5 */
+    --misti-neutral-200: 0 0% 96%;
+    /* #F5F5F5 */
+    --misti-neutral-100: 0 0% 98%;
+    /* #FAFAFA */
+
+    /* =========================
+       LIGHT MODE (Default)
+       ========================= */
+
+    /* BACKGROUNDS */
+    --background: 0 0% 100%;
+    --foreground: var(--misti-neutral-900);
+
+    /* SURFACES */
+    --card: 0 0% 100%;
+    --card-foreground: var(--misti-neutral-900);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--misti-neutral-900);
+
+    /* PRIMARY MODE (Cyan) */
+    --primary: var(--misti-purple);
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: var(--misti-purple-hover);
+    --primary-ring: var(--misti-purple-ring);
+
+    /* SECONDARY MODE (Neutral Soft Grey - Cancel Style) */
+    --secondary: var(--misti-neutral-100);
+    --secondary-foreground: var(--misti-neutral-900);
+    --secondary-hover: var(--misti-neutral-200);
+    --secondary-ring: var(--misti-neutral-400);
+
+    /* UI ELEMENTS */
+    --muted: var(--misti-neutral-100);
+    --muted-foreground: var(--misti-neutral-500);
+    --accent: var(--misti-neutral-100);
+    --accent-foreground: var(--misti-neutral-900);
+
+    /* STATUS COLORS */
+    --destructive: var(--misti-red);
+    --destructive-foreground: 0 0% 100%;
+    --destructive-hover: var(--misti-red-hover);
+    --destructive-ring: var(--misti-red-ring);
+
+    --success: var(--misti-green);
+    --success-foreground: 0 0% 100%;
+    --success-hover: var(--misti-green-hover);
+    --success-ring: var(--misti-green-ring);
+
+    --warning: var(--misti-yellow);
+    --warning-foreground: 0 0% 0%;
+    --warning-hover: var(--misti-yellow-hover);
+    --warning-ring: var(--misti-yellow-ring);
+
+    --info: var(--misti-cyan);
+    --info-foreground: 0 0% 100%;
+    --info-hover: var(--misti-cyan-hover);
+    --info-ring: var(--misti-cyan-ring);
+
+    /* BORDERS & INPUTS */
+    --border: var(--misti-neutral-300);
+    --input: var(--misti-neutral-300);
+    --ring: var(--misti-cyan);
+
+    --radius: 0.5rem;
+    --page-bg: var(--misti-neutral-100);
+  }
+
+  .dark,
+  [data-theme='dark'] {
+    /* =========================
+       DARK MODE
+       ========================= */
+    --background: var(--misti-neutral-900);
+    --foreground: 0 0% 100%;
+
+    --card: var(--misti-neutral-800);
+    --card-foreground: 0 0% 100%;
+
+    --popover: var(--misti-neutral-800);
+    --popover-foreground: 0 0% 100%;
+
+    /* PRIMARY MODE (Keep Cyan) */
+    --primary: var(--misti-cyan);
+    --primary-foreground: 0 0% 0%;
+    --primary-hover: 192 100% 60%;
+    --primary-ring: 192 100% 30%;
+
+    /* SECONDARY MODE (Keep Orange) */
+    --secondary: var(--misti-orange);
+    --secondary-foreground: 0 0% 0%;
+    --secondary-hover: 24 100% 60%;
+    --secondary-ring: 24 100% 30%;
+
+    --muted: var(--misti-neutral-800);
+    --muted-foreground: var(--misti-neutral-500);
+
+    --accent: var(--misti-neutral-800);
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: var(--misti-red);
+    --destructive-foreground: 0 0% 100%;
+
+    --success: var(--misti-green);
+    --success-foreground: 0 0% 100%;
+
+    --warning: var(--misti-yellow);
+    --warning-foreground: 0 0% 0%;
+
+    --info: var(--misti-cyan);
+    --info-foreground: 0 0% 100%;
+
+    --border: var(--misti-neutral-700);
+    --input: var(--misti-neutral-700);
+    --ring: var(--misti-cyan);
+    --page-bg: 0 0% 5%;
+  }
+}
+
+:root {
+  --font-primary: 'SourceSans3', sans-serif;
+}
+
+:lang(km) {
+  --font-primary: 'Hanuman', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-primary) !important;
+  }
+}
+
+@layer utilities {
+  .plan-header-gradient {
+    background: linear-gradient(to right, #6155F5, #0E0F3D);
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-gray-500 font-bold transition-all duration-200;
+  }
+  
+  .nav-link svg {
+    @apply transition-transform duration-200;
+  }
+
+  .nav-link:hover:not(.active) {
+    @apply bg-gray-50 text-gray-900;
+  }
+  
+  .nav-link:hover svg {
+    @apply scale-110;
+  }
+
+  .nav-link.active {
+    @apply bg-blue-50 text-blue-600 shadow-sm shadow-blue-100/50;
+  }
+
+  .badge {
+    @apply bg-blue-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full;
+  }
+}
